@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#66CCFF">
+  <meta name="description" content="天音，本地哔哩哔哩音乐播放器。">
+  <title>天音 · 音乐播放器</title>
+  <link rel="icon" type="image/x-icon" href="/tianyin.ico">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/catalog.css">
+  <link rel="stylesheet" href="/local.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="5.5" cy="18" rx="3.5" ry="3"/><ellipse cx="17.5" cy="16" rx="3.5" ry="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4m-6 6-2 2a4.2 4.2 0 0 1-6-6l5-5a4.2 4.2 0 0 1 6 0m2 3 2-2a4.2 4.2 0 0 1 6 6l-5 5a4.2 4.2 0 0 1-6 0" transform="translate(2 0) scale(.9)"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 4L20 12L8 20Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M5 5v14m14-14L7 12l12 7Z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M19 5v14M5 5l12 7-12 7Z"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="m11 4-6 5H2v6h3l6 5zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="m11 4-6 5H2v6h3l6 5zM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h3c4 0 8 12 12 12h3m-5-4 5 4-5 4M3 18h3c2 0 4-3 6-6m3-4 3-2h3m-5-4 5 4-5 4"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M3 11V8a2 2 0 0 1 2-2h16M7 22l-4-4 4-4m14-1v3a2 2 0 0 1-2 2H3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 1-1 2.2M12 17h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 12h3v9H4a1 1 0 0 1-1-1zm18 0h-3v9h2a1 1 0 0 0 1-1z"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="3"/><path d="m8 2 4 3 4-3m-7 8h.01M15 10h.01M8 15h8"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  </defs></svg>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="天音首页"><img class="brand-logo" src="/tianyin.ico" width="38" height="38" alt=""><span>天音</span></a>
+      <nav class="main-nav" aria-label="音乐资料库">
+        <button class="nav-item active" data-view="catalog"><svg class="icon"><use href="#i-list"/></svg>在线曲库<span id="catalogCount" class="nav-count">0</span></button>
+        <button class="nav-item" data-view="local"><svg class="icon"><use href="#i-folder"/></svg>本地曲库<span id="localCount" class="nav-count"></span></button>
+      </nav>
+      <div class="sidebar-scroll">
+        <div id="categoryHeading" class="sidebar-label catalog-heading">在线曲库分类</div>
+        <nav id="catalogNav" class="catalog-nav" aria-label="在线曲库分类"></nav>
+        <nav id="localNav" class="catalog-nav" aria-label="本地曲库分类" hidden></nav>
+      </div>
+      <div class="sidebar-bottom"><button id="helpButton" class="nav-item"><svg class="icon"><use href="#i-help"/></svg>使用指南<span class="shortcut">?</span></button></div>
+    </aside>
+    <main class="main-content">
+      <section class="official-section" aria-label="哔哩哔哩官方播放器">
+        <div id="embedContainer" class="embed-container" hidden></div>
+      </section>
+      <section class="library-section" aria-labelledby="libraryTitle">
+        <div class="section-heading">
+          <div class="library-heading"><h2 id="libraryTitle">在线曲库</h2><span id="trackCount" class="count-pill">0 首</span><span id="localPath" class="library-path" hidden></span></div>
+          <div class="library-actions">
+            <button id="libraryToolsButton" class="tools-button" type="button">音乐工具</button>
+            <button id="refreshLibraryButton" class="header-button" type="button">更新曲库</button>
+            <button id="playAll" class="play-all" disabled><svg class="icon"><use href="#i-play"/></svg>播放全部</button>
+          </div>
+        </div>
+        <p id="localSummary" class="local-summary" role="status" hidden></p>
+        <div class="library-toolbar">
+          <form id="searchForm" class="search-field" role="search"><svg class="icon"><use href="#i-search"/></svg><input id="searchInput" type="search" placeholder="搜索歌曲，或粘贴 B 站链接后按回车" aria-label="搜索曲库或输入 B 站链接" autocomplete="off"></form>
+          <select id="sortSelect" class="sort-select" aria-label="排序"><option value="source">曲库顺序</option><option value="title">曲名</option><option value="time">时间新到旧</option><option value="duration" hidden disabled>时长</option><option value="author">作者</option></select>
+          <div class="view-switch" aria-label="曲库视图"><button id="listViewButton" class="icon-button active" aria-label="列表视图" aria-pressed="true" title="列表视图"><svg class="icon"><use href="#i-list"/></svg></button><button id="cardsViewButton" class="icon-button" aria-label="卡片视图" aria-pressed="false" title="卡片视图"><svg class="icon"><use href="#i-grid"/></svg></button></div>
+        </div>
+        <div id="filterBar" class="filter-bar">
+          <label><span>分类</span><select id="collectionFilter" aria-label="分类"><option value="">全部分类</option></select></label>
+          <label><span>年份</span><select id="yearFilter" aria-label="年份"><option value="">全部年份</option></select></label>
+          <label><span>声库</span><select id="bankFilter" aria-label="声库"><option value="">全部声库</option></select></label>
+          <label><span>演唱</span><select id="singerFilter" aria-label="演唱"><option value="">全部演唱</option></select></label>
+          <label><span>作者</span><select id="authorFilter" aria-label="作者"><option value="">全部作者</option></select></label>
+          <button id="resetFiltersButton" class="filter-reset">清除筛选</button>
+        </div>
+        <div id="localFilters" class="filter-bar local-filters" hidden>
+          <label><span>分类</span><select id="localCategoryFilter" aria-label="本地曲库分类"></select></label>
+          <label><span>文件夹</span><select id="localFolderFilter" aria-label="文件夹"></select></label>
+          <label><span>专辑</span><select id="localAlbumFilter" aria-label="专辑"></select></label>
+          <button id="resetLocalFilters" class="filter-reset" type="button">清除筛选</button>
+        </div>
+        <div class="track-table" id="trackTable">
+          <div id="onlineTableHead" class="table-head"><span>#</span><span>曲目</span><span class="track-author">作者</span><span class="track-bank">声库</span><span class="track-singer">演唱</span><span class="track-date">时间</span><span></span></div>
+          <div id="localTableHead" class="table-head" hidden><span>#</span><span>曲目</span><span>歌手</span><span>专辑</span><span>文件夹</span><span>时长</span><span></span></div>
+          <div id="trackList"></div>
+          <div id="emptyState" class="empty-state"><div class="empty-record" aria-hidden="true"><span></span><svg class="icon"><use href="#i-music"/></svg></div><h3>暂无音乐</h3><p></p><button id="emptyReset" class="text-button" hidden>清除筛选</button></div>
+        </div>
+        <nav id="pagination" class="pagination" aria-label="曲库分页"><button id="prevPageButton" disabled>上一页</button><span id="pageInfo">第 1 页</span><button id="nextPageButton" disabled>下一页</button></nav>
+      </section>
+    </main>
+    <button id="lyricsBackdrop" class="lyrics-backdrop" type="button" aria-label="关闭歌词" tabindex="-1" hidden></button>
+    <aside id="lyricsPanel" class="lyrics-panel" aria-labelledby="lyricsHeading" hidden>
+      <header class="lyrics-header">
+        <h2 id="lyricsHeading">歌词</h2>
+        <button id="closeLyricsButton" class="icon-button" type="button" aria-label="关闭歌词" title="关闭歌词"><svg class="icon"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="lyrics-track">
+        <div id="lyricsArtwork" class="lyrics-artwork"></div>
+        <div class="lyrics-track-details">
+          <h3 id="lyricsTitle"></h3>
+          <button id="playLyricsTrack" class="header-button" type="button">播放此曲</button>
+        </div>
+      </div>
+      <p id="lyricsStatus" class="lyrics-status" role="status" hidden></p>
+      <div id="lyricsContent" class="lyrics-content" tabindex="0" aria-label="歌曲歌词"></div>
+    </aside>
+    <button id="nowBackdrop" class="now-backdrop" aria-label="关闭播放详情" tabindex="-1" hidden></button>
+    <aside id="nowPanel" class="now-panel" aria-label="正在播放">
+      <div class="now-heading"><h2>正在播放</h2><span id="nowBadge" class="now-badge">等待播放</span><button id="closeNowButton" class="icon-button" aria-label="关闭播放详情" title="关闭播放详情"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <div id="nowArtwork" class="now-artwork"><div class="default-art"><svg class="icon"><use href="#i-music"/></svg></div></div>
+      <div class="now-title-row"><div><h3 id="nowTitle">暂无播放</h3></div></div>
+      <div id="modeSwitcher" class="mode-switcher" hidden><button id="audioMode" class="active"><svg class="icon"><use href="#i-headphones"/></svg>纯音频</button><button id="embedMode"><svg class="icon"><use href="#i-video"/></svg>官方播放器</button></div>
+      <div id="partContainer" class="part-container" hidden><label for="partSelect">视频分 P</label><select id="partSelect"></select></div>
+      <p id="playbackNotice" class="playback-notice" hidden></p>
+      <div id="trackInfo" class="track-info" hidden>
+        <div><span>来源</span><a id="sourceLink" target="_blank" rel="noopener noreferrer">打开原视频 <svg class="icon"><use href="#i-external"/></svg></a><button id="localSourceButton" type="button" class="text-button" hidden>打开文件位置 <svg class="icon"><use href="#i-folder"/></svg></button></div>
+        <div><span>播放方式</span><strong id="playbackModeLabel">纯音频</strong></div>
+      </div>
+    </aside>
+  </div>
+  <footer class="player" aria-label="播放控制">
+    <div class="player-track">
+      <div id="miniArtwork" class="mini-artwork"><svg class="icon"><use href="#i-music"/></svg></div>
+      <button id="openTrackDetails" class="mini-info" type="button" aria-controls="nowPanel" aria-expanded="false" title="查看播放详情" disabled><strong id="miniTitle">暂无播放</strong></button>
+    </div>
+    <div class="player-center">
+      <div class="transport">
+        <label class="play-order" title="播放模式">
+          <svg class="icon" aria-hidden="true"><use id="orderIcon" href="#i-arrow"/></svg>
+          <select id="playbackMode" aria-label="播放模式"><option value="off">顺序播放</option><option value="all">列表循环</option><option value="one">单曲循环</option><option value="shuffle">随机播放</option></select>
+        </label>
+        <button id="prevButton" class="icon-button" aria-label="上一首" title="上一首" disabled><svg class="icon"><use href="#i-prev"/></svg></button>
+        <button id="playButton" class="main-play" aria-label="播放" title="播放 / 暂停（空格）" disabled><svg class="icon"><use href="#i-play"/></svg></button>
+        <button id="nextButton" class="icon-button" aria-label="下一首" title="下一首" disabled><svg class="icon"><use href="#i-next"/></svg></button>
+        <button id="queueButton" class="icon-button" aria-label="查看播放队列" title="播放队列"><svg class="icon"><use href="#i-list"/></svg><span id="queueCount" class="queue-count">0</span></button>
+      </div>
+      <div class="progress-row"><time id="currentTime">0:00</time><input id="seekInput" class="range" type="range" min="0" max="100" step="0.1" value="0" aria-label="播放进度" disabled><time id="totalTime">0:00</time></div>
+    </div>
+    <div class="player-options">
+      <span id="audioQuality" class="audio-quality"></span><button id="muteButton" class="icon-button" aria-label="静音" title="静音"><svg class="icon"><use href="#i-volume"/></svg></button><input id="volumeInput" class="range volume-range" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="音量">
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="appDialog" aria-labelledby="dialogTitle"><div class="dialog-heading"><h2 id="dialogTitle"></h2><button id="closeDialog" class="icon-button" aria-label="关闭对话框"><svg class="icon"><use href="#i-close"/></svg></button></div><div id="dialogBody"></div></dialog>
+  <audio id="audioPlayer" preload="metadata"></audio>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "tianyin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "天音 · 本地哔哩哔哩音乐播放器",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.mjs --open",
+    "dev": "node --watch server.mjs",
+    "test": "node --test"
+  }
+}
